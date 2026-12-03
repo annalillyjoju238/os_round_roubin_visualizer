@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Round Robin OS Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <p class="eyebrow">OPERATING SYSTEMS · CPU SCHEDULING</p>
+    <h1>Round Robin Visualizer</h1>
+    <p>Explore process scheduling, ready queues and context switching.</p>
+</header>
+
+<main>
+
+    <!-- SIMULATION SETTINGS -->
+    <section class="panel">
+        <h2>Simulation Setup</h2>
+
+        <div class="form-grid">
+            <label>Practical Activity
+                <select id="activity">
+                    <option value="1">Activity 1 - Without Overhead</option>
+                    <option value="2">Activity 2 - With Overhead</option>
+                </select>
+            </label>
+
+            <label>Time Quantum (ms)
+                <input type="number" id="quantum" value="2" min="1">
+            </label>
+
+            <label>Context Switch Overhead (ms)
+                <input type="number" id="overhead" value="0" min="0">
+            </label>
+
+            <label>Animation Speed
+                <select id="speed">
+                    <option value="1600">Slow</option>
+                    <option value="850" selected>Normal</option>
+                    <option value="350">Fast</option>
+                </select>
+            </label>
+        </div>
+
+        <button id="startBtn">Build Simulation</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+
+        <p id="settingHint">
+        Select an activity and build simulation.
+        </p>
+    </section>
+
+    <!-- CPU AND READY QUEUE -->
+    <section class="panel">
+        <div class="section-heading">
+        <h2>CPU and Ready Queue</h2>
+        <span id="statePill" class="state-pill">
+            Not started
+        </span>
+</div>
+
+        <div class="cpu-layout">
+
+            <div class="cpu-box">
+                <div class="cpu-icon">CPU</div>
+                <div>
+                    <p>Currently Running</p>
+                    <h2 id="cpuProcess">-</h2>
+                    <p id="cpuDetail">Build simulation to begin</p>
+                </div>
+            </div>
+
+            <div class="queue-box">
+                <p>Ready Queue (Front → Back)</p>
+                <div id="readyQueue">
+                    No processes waiting
+                </div>
+            </div>
+
+        </div>
+
+        <div class="control-row">
+            <button id="prevBtn" class="secondary" disabled>
+                Previous
+            </button>
+
+            <button id="playBtn" disabled>
+                Play
+            </button>
+
+            <button id="nextBtn" class="secondary" disabled>
+                Next
+            </button>
+
+            <button id="finishBtn" class="secondary" disabled>
+                Show All
+            </button>
+
+            <span id="stepCounter">Step 0 / 0</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+    </section>
+
+    <!-- GANTT CHART -->
+    <section class="panel">
+        <h2>Gantt Chart</h2>
+
+        <div id="gantt">
+            Gantt chart will appear here.
+        </div>
+
+        <div id="timeScale"></div>
+
+        <div class="legend">
+            <span>P1</span>
+            <span>P2</span>
+            <span>P3</span>
+            <span>P4</span>
+            <span>CS = Context Switch</span>
+        </div>
+    </section>
+
+    <!-- PROCESS TABLE -->
+    <section class="panel">
+        <h2>Process Table</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Process</th>
+                    <th>Arrival</th>
+                    <th>Burst</th>
+                    <th>Remaining</th>
+                    <th>Status</th>
+                    <th>CT</th>
+                </tr>
+            </thead>
+
+            <tbody id="processRows"></tbody>
+        </table>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="panel">
+        <h2>Scheduling Results</h2>
+
+        <div id="metrics" class="metrics">
+            <div class="metric">Average TAT: -</div>
+            <div class="metric">Average WT: -</div>
+            <div class="metric">Average RT: -</div>
+            <div class="metric">Context Switches: -</div>
+            <div class="metric">Total Overhead: -</div>
+            <div class="metric">CPU Efficiency: -</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Process</th>
+                    <th>CT</th>
+                    <th>TAT</th>
+                    <th>WT</th>
+                    <th>RT</th>
+                </tr>
+            </thead>
+
+            <tbody id="resultRows"></tbody>
+        </table>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="panel">
+        <h2>Quantum Comparison</h2>
+
+        <p>Compare the required time quantum values.</p>
+
+        <button id="compareBtn" class="secondary">
+            Generate Comparison
+        </button>
+
+        <div id="comparison"></div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
